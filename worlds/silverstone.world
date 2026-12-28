@@ -1,0 +1,98 @@
+<sdf version="1.6">
+  <world name="silverstone">
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 100 0 0 0</pose>
+      <diffuse>.8 .8 .8 1</diffuse>
+      <specular>.1 .1 .1 1</specular>
+      <direction>-.5 .5 -1</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>300 300</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>300 300</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>.35 .35 .35 1</ambient>
+            <diffuse>.35 .35 .35 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="silverstone_track">
+      <static>true</static>
+      <pose>-104.501 99.7259 0 0 0 -1.57079</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>model://silverstone_track/silverstone_track.stl</uri>
+              <scale>.4 .4 .2</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>model://silverstone_track/silverstone_track.stl</uri>
+              <scale>.4 .4 .2</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.75 .75 .75 1</ambient>
+            <diffuse>.75 .75 .75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="start_line">
+      <static>true</static>
+      <pose>15.3 -23.07 .003 0 0 .838</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>.15 1.9 .004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <gui>
+      <camera name="user_camera">
+        <track_visual>
+          <name>trailer_vehicle</name>
+          <static>true</static>
+          <use_model_frame>true</use_model_frame>
+          <xyz>-3 -4 3</xyz>
+          <inherit_yaw>false</inherit_yaw>
+        </track_visual>
+      </camera>
+    </gui>
+  </world>
+</sdf>

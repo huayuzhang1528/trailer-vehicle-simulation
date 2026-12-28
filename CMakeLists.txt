@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(trailer_vehicle_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes launch config worlds models DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/static_joint_states.py scripts/verify_sensors.py scripts/teleop.py scripts/p_controller_publisher.py scripts/p_controller_subscriber.py scripts/plot_pose.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

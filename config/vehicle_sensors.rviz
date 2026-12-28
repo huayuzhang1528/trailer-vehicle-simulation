@@ -1,0 +1,284 @@
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /Status1
+    - /LaserScan1
+    - /LaserScan1/Topic1
+    - /TF1/Frames1
+    Splitter Ratio: 0.5
+  Tree Height: 765
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz_default_plugins/Grid
+    Color: 160; 160; 164
+    Enabled: true
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grid
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 10
+    Reference Frame: <Fixed Frame>
+    Value: true
+  - Class: rviz_default_plugins/RobotModel
+    Name: Vehicle
+    Enabled: true
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/LaserScan
+    Color: 255; 60; 60
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 8052
+    Min Color: 0; 0; 0
+    Min Intensity: 51
+    Name: LaserScan
+    Position Transformer: XYZ
+    Selectable: true
+    Size (Pixels): 5
+    Size (m): 0.025
+    Style: Flat Squares
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /scan
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/LaserScan
+    Color: 255; 60; 60
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 8052
+    Min Color: 0; 0; 0
+    Min Intensity: 51
+    Name: LaserScan
+    Position Transformer: XYZ
+    Selectable: true
+    Size (Pixels): 5
+    Size (m): 0.03
+    Style: Flat Squares
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /sensor_test/scan
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Show Names: false
+    Show Axes: true
+    Show Arrows: true
+  - Class: rviz_default_plugins/Image
+    Name: trailer1_left
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer1_left/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer1_right
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer1_right/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer2_left
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer2_left/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer2_right
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer2_right/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer3_left
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer3_left/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer3_right
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer3_right/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  - Class: rviz_default_plugins/Image
+    Name: trailer3_rear
+    Enabled: true
+    Topic:
+      Value: /vehicle/trailer3_rear/image_raw
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 2
+    Transport Hint: raw
+    Normalize Range: true
+    Min Value: 0
+    Max Value: 1
+    Median window: 5
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_link
+    Frame Rate: 15
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /move_base_simple/goal
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /clicked_point
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.8
+        Y: 0
+        Z: 0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 1.5697963237762451
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: 0
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1000
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Selection:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: true
+  Width: 1800
+  X: 70
+  Y: 30
+  QMainWindow State: 000000ff00000000fd000000020000000000000104000003e8fc0200000001fb000000100044006900730070006c0061007900730100000000000003e80000002c00ffffff00000001000003ee000003e8fc0200000001fc00000000000003e8000000c200fffffffc0100000002fc0000031a000001f40000006900fffffffc0200000004fb0000001a0074007200610069006c006500720031005f006c0065006600740100000000000000f60000002c00fffffffb0000001a0074007200610069006c006500720032005f006c00650066007401000000fc000000f50000002c00fffffffb0000001a0074007200610069006c006500720033005f006c00650066007401000001f7000000f60000002c00fffffffb0000001a0074007200610069006c006500720033005f007200650061007201000002f3000000f50000002c00fffffffc00000514000001f40000006f00fffffffc0200000003fb0000001c0074007200610069006c006500720031005f007200690067006800740100000000000001490000002c00fffffffb0000001c0074007200610069006c006500720032005f00720069006700680074010000014f0000014a0000002c00fffffffb0000001c0074007200610069006c006500720033005f00720069006700680074010000029f000001490000002c00ffffff0000020a000003e800000004000000040000000800000008fc00000000

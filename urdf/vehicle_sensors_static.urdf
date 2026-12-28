@@ -1,0 +1,846 @@
+<robot name="trailer_vehicle_sim">
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.025753 0.039509 -4.7232E-08" rpy="0 0 0" />
+      <mass value="30.458" />
+      <inertia ixx="0.63513" ixy="0.013888" ixz="2.2101E-16" iyy="2.1775" iyz="-3.0357E-18" izz="1.5744" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/base_link_without_lidar_mount.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/base_link_without_lidar_mount.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_steering_link">
+    <inertial>
+      <origin xyz="-0.00076815 0.094456 -1.6653E-16" rpy="0 0 0" />
+      <mass value="0.1311" />
+      <inertia ixx="0.00029373" ixy="1.8371E-20" ixz="-4.2521E-19" iyy="0.00021497" iyz="6.3428E-20" izz="0.00049461" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_left_steering_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_left_steering_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_steering_joint" type="revolute">
+    <origin xyz="0.4826 0.254 0.0127" rpy="1.5708 0 1.5708" />
+    <parent link="base_link" />
+    <child link="front_left_steering_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.785" upper="0.785" effort="10" velocity="1" />
+  </joint>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0.010819" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="-1.7343E-19" ixz="-7.5149E-18" iyy="0.0075727" iyz="-6.3155E-18" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0225802 -0.0116306 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.01082" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin xyz="0.00999995 0.0253993 0.00011176" rpy="-1.5708 -0.48004 1.5708" />
+    <parent link="front_left_steering_link" />
+    <child link="front_left_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="front_right_steering_link">
+    <inertial>
+      <origin xyz="-1.6653E-16 0.094456 0.00076815" rpy="0 0 0" />
+      <mass value="0.1311" />
+      <inertia ixx="0.00049461" ixy="-1.3442E-19" ixz="-6.8948E-19" iyy="0.00021497" iyz="-3.7682E-20" izz="0.00029373" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_right_steering_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_right_steering_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_steering_joint" type="revolute">
+    <origin xyz="0.4826 -0.254 0.0127" rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="front_right_steering_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.785" upper="0.785" effort="10" velocity="1" />
+  </joint>
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0.00081935" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="-2.3039E-19" ixz="1.0463E-17" iyy="0.0075727" iyz="7.8876E-18" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.00459675 0.0146976 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/front_right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.00082" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin xyz="0.000112043 0.0253993 0" rpy="0 0 2.8312" />
+    <parent link="front_right_steering_link" />
+    <child link="front_right_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="1.0408E-17 -3.4694E-17 -0.0381" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="4.3368E-19" ixz="-4.2578E-19" iyy="0.0075727" iyz="-3.985E-21" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/rear_left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.03810" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <origin xyz="-0.0254 0.254 0.0381" rpy="1.5708 -0.23562 0" />
+    <parent link="base_link" />
+    <child link="rear_left_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="3.4694E-17 -3.8164E-17 0.0381" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="0" ixz="1.497E-19" iyy="0.0075727" iyz="3.5902E-20" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/rear_right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.03810" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <origin xyz="-0.0254 -0.254 0.0381" rpy="1.5708 1.3425 0" />
+    <parent link="base_link" />
+    <child link="rear_right_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_1_link">
+    <inertial>
+      <origin xyz="-0.26858 0.0381 1.3596E-05" rpy="0 0 0" />
+      <mass value="12.454" />
+      <inertia ixx="0.13655" ixy="-1.8108E-17" ixz="1.2577E-17" iyy="0.34636" iyz="-5.7025E-18" izz="0.22181" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_1_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_1_joint" type="revolute">
+    <origin xyz="-0.40877 0 0" rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="trailer_1_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.785" upper="0.785" effort="10" velocity="1" />
+  </joint>
+  <link name="trailer_1_left_wheel_link">
+    <inertial>
+      <origin xyz="-2.2204E-16 -2.7756E-17 -0.041" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="-1.8334E-34" ixz="3.8286E-18" iyy="0.0075727" iyz="-6.0145E-21" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_1_left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.04100" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_1_left_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 -0.17489" rpy="0 0 0" />
+    <parent link="trailer_1_link" />
+    <child link="trailer_1_left_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_1_right_wheel_link">
+    <inertial>
+      <origin xyz="1.1102E-16 -1.1102E-16 0.04214" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="6.8504E-20" ixz="-2.3039E-19" iyy="0.0075727" iyz="6.7085E-19" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_1_right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.04214" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_1_right_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 0.17377" rpy="0 0 0.61185" />
+    <parent link="trailer_1_link" />
+    <child link="trailer_1_right_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_2_link">
+    <inertial>
+      <origin xyz="-0.26858 0.0381 6.7984E-06" rpy="0 0 0" />
+      <mass value="12.454" />
+      <inertia ixx="0.13655" ixy="2.689E-17" ixz="-6.245E-17" iyy="0.34636" iyz="-1.2049E-17" izz="0.22181" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_2_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_2_right" type="revolute">
+    <origin xyz="-0.53814 0 2.0395E-05" rpy="0 0 0" />
+    <parent link="trailer_1_link" />
+    <child link="trailer_2_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.785" upper="0.785" effort="10" velocity="1" />
+  </joint>
+  <link name="trailer_2_left_wheel_link">
+    <inertial>
+      <origin xyz="-2.2204E-16 -1.3878E-17 -0.083518" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="1.8537E-33" ixz="9.8662E-18" iyy="0.0075727" iyz="5.7514E-19" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_2_left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.08352" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_2_left_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 -0.13238" rpy="0 0 0" />
+    <parent link="trailer_2_link" />
+    <child link="trailer_2_left_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_2_right_wheel_link">
+    <inertial>
+      <origin xyz="2.2204E-16 -1.1102E-16 0.09378" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="1.3553E-19" ixz="1.9516E-18" iyy="0.0075727" iyz="-3.1171E-18" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_2_right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.09378" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_2_right_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 0.12213" rpy="0 0 -2.8781" />
+    <parent link="trailer_2_link" />
+    <child link="trailer_2_right_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_3_link">
+    <inertial>
+      <origin xyz="-0.26856 0.0381 6.9139E-06" rpy="0 0 0" />
+      <mass value="12.454" />
+      <inertia ixx="0.13655" ixy="-1.9849E-17" ixz="-2.2551E-16" iyy="0.34636" iyz="2.0101E-18" izz="0.22181" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_3_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_3_joint" type="revolute">
+    <origin xyz="-0.53814 0 1.3597E-05" rpy="0 0 0" />
+    <parent link="trailer_2_link" />
+    <child link="trailer_3_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.785" upper="0.785" effort="10" velocity="1" />
+  </joint>
+  <link name="trailer_3_left_wheel_link">
+    <inertial>
+      <origin xyz="2.6645E-15 6.9389E-18 -0.11054" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="1.9259E-34" ixz="-1.301E-17" iyy="0.0075727" iyz="-4.773E-20" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_3_left_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.11054" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_3_left_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 -0.10536" rpy="0 0 0" />
+    <parent link="trailer_3_link" />
+    <child link="trailer_3_left_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="trailer_3_right_wheel_link">
+    <inertial>
+      <origin xyz="-8.8818E-16 6.9389E-18 0.11054" rpy="0 0 0" />
+      <mass value="2.4711" />
+      <inertia ixx="0.0075727" ixy="1.625E-34" ixz="1.5179E-18" iyy="0.0075727" iyz="-4.773E-20" izz="0.012754" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/trailer_3_right_wheel_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.11054" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.1016" length="0.0762" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="trailer_3_right_wheel_joint" type="continuous">
+    <origin xyz="-0.26907 0.0381 0.10537" rpy="0 0 0" />
+    <parent link="trailer_3_link" />
+    <child link="trailer_3_right_wheel_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <link name="lidar_mount_link">
+    <inertial>
+      <origin xyz="0 0 0.03175" rpy="0 0 0" />
+      <mass value="0.28958" />
+      <inertia ixx="0.0002024" ixy="0" ixz="0" iyy="0.0002024" iyz="0" izz="0.00021018" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/lidar_mount_link.STL" />
+      </geometry>
+      <material name="cad_grey">
+        <color rgba="0.89412 0.89412 0.89412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://trailer_vehicle_sim/meshes/lidar_mount_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_mount_link" />
+    <origin xyz="0 0 0.0762" rpy="0 0 0" />
+  </joint>
+  <link name="lidar_scan">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".00001" ixy="0" ixz="0" iyy=".00001" iyz="0" izz=".00001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.0322" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.025" length="0.0762" />
+      </geometry>
+      <material name="sensor_dark">
+        <color rgba=".1 .1 .1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lidar_scan_joint" type="fixed">
+    <parent link="lidar_mount_link" />
+    <child link="lidar_scan" />
+    <origin xyz="0 0 0.1338" rpy="0 0 0" />
+  </joint>
+  <gazebo reference="lidar_scan">
+    <sensor name="vehicle_lidar" type="ray">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.141592653589793</min_angle>
+            <max_angle>3.141592653589793</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>.12</min>
+          <max>8</max>
+          <resolution>.01</resolution>
+        </range>
+      </ray>
+      <plugin name="vehicle_lidar_driver" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <remapping>~/out:=/scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>lidar_scan</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer1_left_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer1_left_mount" type="fixed">
+    <parent link="trailer_1_link" />
+    <child link="trailer1_left_link" />
+    <origin xyz="-0.0809 0.0381 -0.2032" rpy="-1.5707963267948966 1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer1_left_optical_frame" />
+  <joint name="trailer1_left_optical_joint" type="fixed">
+    <parent link="trailer1_left_link" />
+    <child link="trailer1_left_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer1_left_link">
+    <sensor name="trailer1_left" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer1_left_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer1_left</camera_name>
+        <frame_name>trailer1_left_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer1_right_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer1_right_mount" type="fixed">
+    <parent link="trailer_1_link" />
+    <child link="trailer1_right_link" />
+    <origin xyz="-0.0809 0.0381 0.2032" rpy="-1.5707963267948966 -1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer1_right_optical_frame" />
+  <joint name="trailer1_right_optical_joint" type="fixed">
+    <parent link="trailer1_right_link" />
+    <child link="trailer1_right_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer1_right_link">
+    <sensor name="trailer1_right" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer1_right_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer1_right</camera_name>
+        <frame_name>trailer1_right_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer2_left_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer2_left_mount" type="fixed">
+    <parent link="trailer_2_link" />
+    <child link="trailer2_left_link" />
+    <origin xyz="-0.0809 0.0381 -0.2032" rpy="-1.5707963267948966 1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer2_left_optical_frame" />
+  <joint name="trailer2_left_optical_joint" type="fixed">
+    <parent link="trailer2_left_link" />
+    <child link="trailer2_left_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer2_left_link">
+    <sensor name="trailer2_left" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer2_left_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer2_left</camera_name>
+        <frame_name>trailer2_left_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer2_right_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer2_right_mount" type="fixed">
+    <parent link="trailer_2_link" />
+    <child link="trailer2_right_link" />
+    <origin xyz="-0.0809 0.0381 0.2032" rpy="-1.5707963267948966 -1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer2_right_optical_frame" />
+  <joint name="trailer2_right_optical_joint" type="fixed">
+    <parent link="trailer2_right_link" />
+    <child link="trailer2_right_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer2_right_link">
+    <sensor name="trailer2_right" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer2_right_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer2_right</camera_name>
+        <frame_name>trailer2_right_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer3_left_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer3_left_mount" type="fixed">
+    <parent link="trailer_3_link" />
+    <child link="trailer3_left_link" />
+    <origin xyz="-0.0809 0.0381 -0.2032" rpy="-1.5707963267948966 1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer3_left_optical_frame" />
+  <joint name="trailer3_left_optical_joint" type="fixed">
+    <parent link="trailer3_left_link" />
+    <child link="trailer3_left_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer3_left_link">
+    <sensor name="trailer3_left" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer3_left_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer3_left</camera_name>
+        <frame_name>trailer3_left_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer3_right_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer3_right_mount" type="fixed">
+    <parent link="trailer_3_link" />
+    <child link="trailer3_right_link" />
+    <origin xyz="-0.0809 0.0381 0.2032" rpy="-1.5707963267948966 -1.5707963267948966 0.0" />
+  </joint>
+  <link name="trailer3_right_optical_frame" />
+  <joint name="trailer3_right_optical_joint" type="fixed">
+    <parent link="trailer3_right_link" />
+    <child link="trailer3_right_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer3_right_link">
+    <sensor name="trailer3_right" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer3_right_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer3_right</camera_name>
+        <frame_name>trailer3_right_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <link name="trailer3_rear_link">
+    <inertial>
+      <mass value="0.05" />
+      <inertia ixx=".0001" ixy="0" ixz="0" iyy=".0001" iyz="0" izz=".0001" />
+    </inertial>
+  </link>
+  <joint name="trailer3_rear_mount" type="fixed">
+    <parent link="trailer_3_link" />
+    <child link="trailer3_rear_link" />
+    <origin xyz="-0.5231 0.0508 0" rpy="1.5707963267948963 2.220446049250313e-16 3.141592653589793" />
+  </joint>
+  <link name="trailer3_rear_optical_frame" />
+  <joint name="trailer3_rear_optical_joint" type="fixed">
+    <parent link="trailer3_rear_link" />
+    <child link="trailer3_rear_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <gazebo reference="trailer3_rear_link">
+    <sensor name="trailer3_rear" type="camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.04719755</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>30</far>
+        </clip>
+      </camera>
+      <plugin name="trailer3_rear_driver" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/vehicle</namespace>
+        </ros>
+        <camera_name>trailer3_rear</camera_name>
+        <frame_name>trailer3_rear_optical_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <static>true</static>
+  </gazebo>
+</robot>

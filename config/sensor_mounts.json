@@ -1,0 +1,146 @@
+{
+  "note": "Cameras sit on the outer face of the 1 in white camera boxes modelled in the CAD trailer meshes (side boxes at trailer x=-0.0809, y=0.0381; rear box on trailer 3 back face). Trailer local Y is vertical; local -Z is left. Trailer zero-pose yaw from the CAD export is removed so the train is straight.",
+  "cameras": [
+    {
+      "name": "trailer1_left",
+      "parent": "trailer_1_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        -0.2032
+      ],
+      "yaw": 1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer1_right",
+      "parent": "trailer_1_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        0.2032
+      ],
+      "yaw": -1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer2_left",
+      "parent": "trailer_2_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        -0.2032
+      ],
+      "yaw": 1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer2_right",
+      "parent": "trailer_2_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        0.2032
+      ],
+      "yaw": -1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer3_left",
+      "parent": "trailer_3_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        -0.2032
+      ],
+      "yaw": 1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer3_right",
+      "parent": "trailer_3_link",
+      "xyz": [
+        -0.0809,
+        0.0381,
+        0.2032
+      ],
+      "yaw": -1.5707963267948966,
+      "rpy": [
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "name": "trailer3_rear",
+      "parent": "trailer_3_link",
+      "xyz": [
+        -0.5231,
+        0.0508,
+        0.0
+      ],
+      "yaw": 3.141592653589793,
+      "rpy": [
+        1.5707963267948963,
+        2.220446049250313e-16,
+        3.141592653589793
+      ]
+    }
+  ],
+  "movable_joints": [
+    "front_left_steering_joint",
+    "front_left_wheel_joint",
+    "front_right_steering_joint",
+    "front_right_wheel_joint",
+    "rear_left_wheel_joint",
+    "rear_right_wheel_joint",
+    "trailer_1_joint",
+    "trailer_1_left_wheel_joint",
+    "trailer_1_right_wheel_joint",
+    "trailer_2_right",
+    "trailer_2_left_wheel_joint",
+    "trailer_2_right_wheel_joint",
+    "trailer_3_joint",
+    "trailer_3_left_wheel_joint",
+    "trailer_3_right_wheel_joint"
+  ],
+  "export_name_fixes": {
+    "front_right_wheel_link (joint)": "front_right_wheel_joint",
+    " rear_left_wheel_joint": "rear_left_wheel_joint"
+  },
+  "lidar": {
+    "parent": "base_link",
+    "mount_link": "lidar_mount_link",
+    "mount_xyz": [
+      0,
+      0,
+      0.0762
+    ],
+    "scan_xyz_in_base": [
+      0,
+      0,
+      0.21
+    ],
+    "note": "Independent lidar_mount_link uses the Lidar/ SolidWorks export (mphilip4-sys, 42b0058), recentred; the matching merged cylinder is removed from base_link (base_link_without_lidar_mount.STL). A small sensor head on top puts the scan at 0.21 m so it clears the 0.203 m front uprights."
+  }
+}
